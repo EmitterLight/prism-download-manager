@@ -3,6 +3,7 @@
  * All listeners are registered synchronously at top level.
  */
 import { IS_FIREFOX, api } from '../shared/api';
+import { setLanguage, uiLanguage } from '../shared/i18n';
 import type { NativeError } from '../shared/correlator';
 import type { ActionResult, InternalMessage, PopupState } from '../shared/messages';
 import { visibleMedia } from '../shared/media';
@@ -20,6 +21,9 @@ import { applyAppSettings, getConnection, getState, markConnected, markFailure, 
 import { downloadMedia, sendVideo, videoOptions } from './video';
 
 // ---- wiring -------------------------------------------------------------------
+
+// The language is the browser's UI language, resolved once per worker start.
+setLanguage(uiLanguage());
 
 native.onResult((ok, err, reply) => {
   if (ok) {

@@ -1,5 +1,6 @@
 /** Content script (all frames, document_start): bypass modifier + video button. */
 import { api } from '../shared/api';
+import { setLanguage, uiLanguage } from '../shared/i18n';
 import { STATE_KEY, normalizeState } from '../shared/settings';
 import { initBypass, setBypassKey } from './bypass';
 import { VideoButton } from './video-button';
@@ -12,6 +13,9 @@ declare global {
 
 if (!window.__prismContentLoaded) {
   window.__prismContentLoaded = true;
+  // Resolved once per page load (Firefox has no `chrome.i18n`, so `navigator.language` is used);
+  // changing the browser language needs a reload.
+  setLanguage(uiLanguage());
   initBypass();
   const button = new VideoButton();
 

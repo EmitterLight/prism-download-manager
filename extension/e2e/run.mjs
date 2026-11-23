@@ -123,7 +123,9 @@ try {
     headless: !headed,
     acceptDownloads: true,
     downloadsPath: dlDir,
-    args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
+    // Pinned to English so the assertions below match the `en` catalog regardless of the machine's UI
+    // language (`chrome.i18n.getUILanguage()` is what the extension reads).
+    args: ['--lang=en-US', `--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
     env: { ...process.env, PRISM_DATA_DIR: dataDir, PRISM_APP_PATH: join(tmp, 'no-app.exe'), PRISM_HOST_DEBUG: '1' },
     viewport: { width: 1280, height: 900 },
   });
