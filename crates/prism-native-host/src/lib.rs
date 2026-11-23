@@ -31,9 +31,21 @@ pub const HOST_NAME: &str = "dev.prism.host";
 /// Human readable description written into the host manifest.
 pub const HOST_DESCRIPTION: &str = "Prism download manager browser integration";
 
-/// Stable ID of the unpacked/dev Chromium extension. It is derived from the
-/// public key embedded in `extension/manifest` (`key`), see `extension/README.md`.
-pub const CHROME_EXTENSION_ID: &str = "mmcdeiglkbfbicdjboocmhehodogilfl";
+/// Stable ID of the Chromium extension built from the key in `extension/keys/public-key.txt`
+/// (unpacked loads and locally packed `.crx` files), see `extension/README.md`.
+pub const CHROME_EXTENSION_ID: &str = "kbkiecanagonbbiheiblgmdigonifcmf";
+
+/// Earlier Chromium IDs that may still connect. `mmcdeig…` is the published Chrome Web Store
+/// listing, signed with the key that was lost, so that listing keeps its old ID forever.
+pub const LEGACY_CHROME_EXTENSION_IDS: &[&str] = &["mmcdeiglkbfbicdjboocmhehodogilfl"];
+
+/// Every Chromium extension ID the host manifest allows (the current one first).
+pub fn chrome_extension_ids() -> Vec<String> {
+    std::iter::once(CHROME_EXTENSION_ID)
+        .chain(LEGACY_CHROME_EXTENSION_IDS.iter().copied())
+        .map(String::from)
+        .collect()
+}
 
 /// Gecko ID of the Firefox build (`browser_specific_settings.gecko.id`), the one listed on
 /// Firefox Add-ons (`prism@prism.dev` was already taken there).

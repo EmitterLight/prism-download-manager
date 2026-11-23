@@ -12,7 +12,7 @@ const dev = process.argv.includes('--dev');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const PUBLIC_KEY = readFileSync(join(root, 'keys', 'public-key.txt'), 'utf8').trim();
 
-export const CHROME_EXTENSION_ID = 'mmcdeiglkbfbicdjboocmhehodogilfl';
+export const CHROME_EXTENSION_ID = 'kbkiecanagonbbiheiblgmdigonifcmf'; // of PUBLIC_KEY; matches prism_native_host::CHROME_EXTENSION_ID
 export const GECKO_ID = 'prism@prismdl.site';
 
 // Manifest strings come from `_locales` (the browser picks the language there). The extension's own UI

@@ -16,7 +16,7 @@ prism-native-host = { path = "../prism-native-host", default-features = false }
 | `registration` | `register(&RegisterOptions) -> Result<Vec<BrowserStatus>>`, `unregister(&[Browser], &Locations)`, `status(&[Browser], host_path, &Locations) -> Vec<BrowserStatus>` — the "Browser integration → Repair" page. Idempotent and fast: call `register` on every app start (self-healing). |
 | `paths` | `data_dir()`, `ipc_file()`, `logs_dir()`, `manifests_dir()`, `app_executable()` — the location contract below. |
 | `framing`, `protocol` | Native messaging framing and the envelope/error-code rules. |
-| constants | `HOST_NAME = "dev.prism.host"`, `CHROME_EXTENSION_ID = "mmcdeiglkbfbicdjboocmhehodogilfl"`, `FIREFOX_EXTENSION_ID = "prism@prismdl.site"` (plus the older `prism@prism.dev` in `LEGACY_FIREFOX_EXTENSION_IDS`), `HOST_BINARY_NAME`, `APP_BINARY_NAME`. |
+| constants | `HOST_NAME = "dev.prism.host"`, `CHROME_EXTENSION_ID = "kbkiecanagonbbiheiblgmdigonifcmf"` (the key in `extension/keys/`), plus the store listing's older `mmcdeiglkbfbicdjboocmhehodogilfl` in `LEGACY_CHROME_EXTENSION_IDS` — `chrome_extension_ids()` is what registration allows by default; `FIREFOX_EXTENSION_ID = "prism@prismdl.site"` (plus the older `prism@prism.dev` in `LEGACY_FIREFOX_EXTENSION_IDS`), `HOST_BINARY_NAME`, `APP_BINARY_NAME`. |
 
 ```rust
 use prism_native_host::registration::{self, RegisterOptions, Browser};

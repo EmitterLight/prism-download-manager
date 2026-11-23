@@ -4,7 +4,8 @@
 # covers Brave, Vivaldi, Opera and custom profiles.)
 set -e
 HOST=/usr/bin/prism-native-host
-CHROME_ID=mmcdeiglkbfbicdjboocmhehodogilfl
+CHROME_ID=kbkiecanagonbbiheiblgmdigonifcmf
+CHROME_ID_LEGACY=mmcdeiglkbfbicdjboocmhehodogilfl
 FIREFOX_ID=prism@prism.dev
 
 chromium_manifest() {
@@ -14,7 +15,7 @@ chromium_manifest() {
   "description": "Prism Download Manager native messaging host",
   "path": "$HOST",
   "type": "stdio",
-  "allowed_origins": ["chrome-extension://$CHROME_ID/"]
+  "allowed_origins": ["chrome-extension://$CHROME_ID/", "chrome-extension://$CHROME_ID_LEGACY/"]
 }
 JSON
 }

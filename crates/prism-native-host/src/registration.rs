@@ -29,7 +29,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
-use crate::{CHROME_EXTENSION_ID, HOST_DESCRIPTION, HOST_NAME, paths};
+use crate::{HOST_DESCRIPTION, HOST_NAME, paths};
 
 /// A browser (family member) we can register the host for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -152,7 +152,7 @@ pub struct RegisterOptions {
     pub browsers: Vec<Browser>,
     /// Absolute path of the `prism-native-host` executable the manifest points to.
     pub host_path: PathBuf,
-    /// Chromium extension IDs allowed to connect (default: [`CHROME_EXTENSION_ID`]).
+    /// Chromium extension IDs allowed to connect (default: [`crate::chrome_extension_ids`]).
     pub chrome_extension_ids: Vec<String>,
     /// Firefox extension IDs allowed to connect (default: [`crate::firefox_extension_ids`]).
     pub firefox_extension_ids: Vec<String>,
@@ -165,7 +165,7 @@ impl RegisterOptions {
         RegisterOptions {
             browsers: Vec::new(),
             host_path: host_path.into(),
-            chrome_extension_ids: vec![CHROME_EXTENSION_ID.to_string()],
+            chrome_extension_ids: crate::chrome_extension_ids(),
             firefox_extension_ids: crate::firefox_extension_ids(),
             locations: Locations::default(),
         }
@@ -891,7 +891,11 @@ mod tests {
         let o = RegisterOptions::new("x");
         assert_eq!(
             o.chrome_extension_ids,
-            vec![CHROME_EXTENSION_ID.to_string()]
+            vec![
+                crate::CHROME_EXTENSION_ID.to_string(),
+                "mmcdeiglkbfbicdjboocmhehodogilfl".to_string()
+            ],
+            "the key we can still sign with, plus the store listing ID from the lost key"
         );
         assert_eq!(
             o.firefox_extension_ids,
@@ -1027,7 +1031,14 @@ mod tests {
         for s in [&helium, &zen, &firefox] {
             assert!(s.registered && s.points_to_this_host, "{s:?}");
         }
-        assert_eq!(helium.allowed, vec![chrome_origin(CHROME_EXTENSION_ID)]);
+        assert_eq!(
+            helium.allowed,
+            crate::chrome_extension_ids()
+                .iter()
+                .map(|id| chrome_origin(id))
+                .collect::<Vec<_>>(),
+            "Helium reads the Chromium manifest, so every allowed ID is in it"
+        );
         assert_eq!(zen.allowed, crate::firefox_extension_ids());
         assert_eq!(
             zen.location, firefox.location,
